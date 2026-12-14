@@ -403,6 +403,9 @@ textarea{border-radius:19px}
 
 
 .admin-export{display:flex;gap:15px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px;border:1px solid #d4e5e9;border-radius:18px;background:linear-gradient(150deg,#fff,#e5f4f0);box-shadow:0 3px 0 #c8dfe0}.admin-export strong{font-size:14px}.admin-export p{font-size:11px;margin-top:4px}.admin-export .admin-btn{background:linear-gradient(180deg,#16b4a7,#008378);box-shadow:0 4px 0 #00665e,0 7px 14px #00837825}.admin-list{max-height:190px}.network-status{font-size:12px;color:#a33f35;text-align:center;line-height:1.4;max-width:620px;margin:5px auto 0}.network-status[hidden]{display:none!important}
+
+/* Catálogo institucional */
+.identification-step{gap:12px;padding:9px 20px 0}.identification-step .identity-input,.identification-step .identity-select{height:49px}.identification-field{gap:4px}.identification-field label{font-size:14px}#continueSurvey{margin:5px auto 0}.catalog-error{font-size:12px;color:#953f32;text-align:center;margin:0;line-height:1.35}.catalog-error[hidden],#serviceField[hidden],#materialField[hidden]{display:none!important}.linked-material{background:#e7f5f5;border:1px solid #bfdedc;border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.5}.linked-material[hidden]{display:none!important}.admin-tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}.admin-tabs button[aria-selected=true]{background:#00558c;color:white}.admin-editor{display:grid;gap:10px}.admin-editor[hidden]{display:none!important}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-grid select{min-width:0}.admin-course-name small{display:block;font-size:11px;color:#686575;font-weight:400}.admin-list{max-height:220px}.admin-dialog{width:810px}.admin-dialog .admin-actions{flex-wrap:wrap;justify-content:flex-end}.admin-search{margin:8px 0 4px;height:38px}.admin-note{margin:7px 0}.admin-form-row .admin-btn{white-space:nowrap}.admin-input:disabled{opacity:.65}.admin-catalog-loading{font-size:12px;color:#00558c}
 </style></head>
 <body>
 <div id="master" class="intro-running">
@@ -422,10 +425,12 @@ textarea{border-radius:19px}
     <svg class="identity-icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="idBadgeFill" x2="0" y2="1"><stop stop-color="#f8fdff"/><stop offset="1" stop-color="#c8e9f8"/></linearGradient><linearGradient id="idPersonFill" x2="0" y2="1"><stop stop-color="#1886b4"/><stop offset="1" stop-color="#00558c"/></linearGradient></defs><rect x="3" y="8" width="34" height="27" rx="8" fill="#9dc7df"/><rect x="3" y="5" width="34" height="27" rx="8" fill="url(#idBadgeFill)" stroke="#6da7c5" stroke-width="1.2"/><path d="M9 10h21" stroke="#fff" stroke-width="1.8"/><circle cx="13" cy="16" r="4.3" fill="url(#idPersonFill)"/><path d="M6.8 27v-1.6a6.2 6.2 0 0 1 12.4 0V27z" fill="url(#idPersonFill)"/><path d="M23 15h8m-8 5h8m-8 5h5" stroke="#00558c" stroke-width="1.8"/><rect x="15" y="2" width="10" height="6" rx="3" fill="#00558c" stroke="#fff" stroke-width="1"/></svg>
     <input class="identity-input" id="userName" name="userName" type="text" autocomplete="name" maxlength="120" placeholder="Escribe tu nombre completo" required>
   </div></div>
-  <div class="identification-field"><label id="courseLabel" for="courseTrigger">Curso realizado</label><div class="identity-input-wrap course-picker" id="coursePicker">
+  <div class="identification-field" id="serviceField"><label for="serviceSelect">Servicio</label><div class="identity-input-wrap"><svg class="identity-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="5" y="8" width="30" height="26" rx="8" fill="#c8e9f8" stroke="#00558c" stroke-width="1.4"/><path d="M13 8V5h14v3M5 19h30M16 19v4h8v-4" stroke="#00558c" stroke-width="2.4" stroke-linejoin="round"/></svg><select class="identity-select" id="serviceSelect" required disabled><option value="">Cargando servicios…</option></select><svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></div></div>
+  <div class="linked-material" id="linkedMaterial" hidden></div><p class="catalog-error" id="catalogError" role="status" hidden></p>
+  <div class="identification-field" id="materialField"><label id="courseLabel" for="courseTrigger">Material realizado</label><div class="identity-input-wrap course-picker" id="coursePicker">
     <svg class="identity-icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="courseCover" x2="0" y2="1"><stop stop-color="#1683b1"/><stop offset="1" stop-color="#00558c"/></linearGradient><linearGradient id="coursePaper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e0eff8"/></linearGradient></defs><path d="M4 9Q12 6 20 11Q28 6 36 9V33Q28 30 20 35Q12 30 4 33Z" fill="#00436d"/><path d="M4 7Q12 4 20 9Q28 4 36 7V30Q28 27 20 32Q12 27 4 30Z" fill="url(#courseCover)" stroke="#00558c" stroke-width="1.3"/><path d="M7 8Q13 7 20 11Q27 7 33 8V26Q27 25 20 29Q13 25 7 26Z" fill="url(#coursePaper)" stroke="#88b9d4" stroke-width="1"/><path d="M20 11v18M10 13q4-.2 7 2m-7 3q4-.2 7 2m6-5q3-2 7-2m-7 7q3-2 7-2" stroke="#00558c" stroke-width="1.5"/><path d="M26 8v10l2.5-2 2.5 2V7" fill="#efa27f" stroke="#ce8969" stroke-width=".8"/></svg>
-    <select class="identity-select" id="courseName" name="courseName" required hidden tabindex="-1" aria-hidden="true"><option value="" selected disabled>Selecciona el curso que realizaste</option></select>
-    <button class="identity-select course-trigger is-placeholder" id="courseTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="courseOptions" aria-labelledby="courseLabel courseValue"><span id="courseValue">Selecciona el curso que realizaste</span></button>
+    <select class="identity-select" id="courseName" name="courseName" required hidden tabindex="-1" aria-hidden="true"><option value="" selected disabled>Selecciona el material que realizaste</option></select>
+    <button class="identity-select course-trigger is-placeholder" id="courseTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="courseOptions" aria-labelledby="courseLabel courseValue"><span id="courseValue">Selecciona el material que realizaste</span></button>
     <div class="course-menu" id="courseMenu" inert aria-hidden="true"><div class="course-options" id="courseOptions" role="listbox" aria-labelledby="courseLabel"></div></div>
     <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </div></div>
@@ -441,9 +446,14 @@ textarea{border-radius:19px}
 
 <div class="admin-overlay" id="adminOverlay" hidden>
 <section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-<div class="admin-top"><span class="admin-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="9" y="17" width="22" height="18" rx="6" fill="#00558C"/><path d="M14 17v-5a6 6 0 1 1 12 0v5" stroke="#00558C" stroke-width="3.6"/><circle cx="20" cy="24" r="2.4" fill="white"/><path d="M20 26v4" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg></span><div class="admin-heading"><h2 id="adminTitle">Acceso administrativo</h2><p id="adminSubtitle">Gestión de cursos y resultados</p></div><button class="admin-x" id="adminClose" type="button" aria-label="Cerrar administración">×</button></div>
+<div class="admin-top"><span class="admin-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="9" y="17" width="22" height="18" rx="6" fill="#00558C"/><path d="M14 17v-5a6 6 0 1 1 12 0v5" stroke="#00558C" stroke-width="3.6"/><circle cx="20" cy="24" r="2.4" fill="white"/><path d="M20 26v4" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg></span><div class="admin-heading"><h2 id="adminTitle">Acceso administrativo</h2><p id="adminSubtitle">Gestión de servicios, materiales y resultados</p></div><button class="admin-x" id="adminClose" type="button" aria-label="Cerrar administración">×</button></div>
 <div class="admin-section" id="adminLogin"><label for="adminEmail">Correo administrativo</label><input class="admin-input" id="adminEmail" type="email" autocomplete="username" placeholder="Correo autorizado en Supabase" style="margin-bottom:16px"><label for="adminPassword">Contraseña de administración</label><div class="admin-form-row"><input class="admin-input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Introduce la contraseña"><button class="admin-btn" type="button" id="adminUnlock">Ingresar</button></div></div>
-<div class="admin-section" id="adminCatalog" hidden><label for="adminCourseInput" id="adminInputLabel">Agregar nuevo curso</label><div class="admin-form-row"><input class="admin-input" id="adminCourseInput" maxlength="160" placeholder="Nombre del curso"><button class="admin-btn" id="adminSave" type="button">Agregar</button><button class="admin-btn secondary" id="adminCancel" type="button" hidden>Cancelar</button></div><div class="admin-meta"><span>Cursos registrados</span><span class="admin-count" id="adminCount"></span></div><div class="admin-list" id="adminList"></div><p class="admin-note">Los cambios se guardan únicamente en este navegador. Las encuestas ya iniciadas conservan su curso.</p><div class="admin-export"><div><strong>Resultados de la encuesta</strong><p>Descarga todas las respuestas registradas en Supabase.</p></div><button class="admin-btn" id="adminExport" type="button">Descargar Excel (.xlsx)</button></div><div class="admin-end"><button type="button" class="admin-btn secondary" id="adminLock">Cerrar y bloquear</button></div></div>
+ <div class="admin-section" id="adminCatalog" hidden>
+ <nav class="admin-tabs" aria-label="Administración"><button class="admin-btn secondary" type="button" id="tabServices" aria-selected="true">Servicios</button><button class="admin-btn secondary" type="button" id="tabMaterials" aria-selected="false">Materiales</button><button class="admin-btn secondary" type="button" id="tabResults" aria-selected="false">Resultados</button></nav>
+ <div id="adminEditor" class="admin-editor"><div class="admin-grid" id="materialFields" hidden style="display:none"><div><label for="adminService">Servicio asociado</label><select id="adminService" class="admin-input"></select></div><div><label for="adminKind">Tipo de material</label><select id="adminKind" class="admin-input"><option>Curso</option><option>Simulador</option><option>Microlearning</option><option>Video</option><option>Evaluación</option><option>Otro</option></select></div></div><div><label for="adminCourseInput" id="adminInputLabel">Agregar nuevo servicio</label><div class="admin-form-row"><input class="admin-input" id="adminCourseInput" maxlength="160" placeholder="Nombre"><button class="admin-btn" id="adminSave" type="button">Agregar</button><button class="admin-btn secondary" id="adminCancel" type="button" hidden>Cancelar</button></div></div>
+ <input class="admin-input admin-search" id="adminSearch" type="search" placeholder="Buscar por nombre…" aria-label="Buscar catálogo"><div class="admin-meta" style="margin:0"><span id="adminListTitle">Servicios registrados</span><span class="admin-count" id="adminCount"></span></div><div class="admin-list" id="adminList"></div><p class="admin-note">Los cambios se guardan en Supabase. Desactivar un servicio o material impide nuevas evaluaciones sin borrar el historial.</p></div>
+ <div id="adminResults" hidden><div class="admin-export"><div><strong>Resultados de la encuesta</strong><p>Incluye servicio, material, tipo y las respuestas anteriores.</p></div><button class="admin-btn" id="adminExport" type="button">Descargar Excel (.xlsx)</button></div></div>
+ <div class="admin-end"><button type="button" class="admin-btn secondary" id="adminLock">Cerrar y bloquear</button></div></div>
 <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
 </section></div>
 </div>
@@ -468,13 +478,6 @@ else window.addEventListener('resize',fitPerimeter);
 function enableSurvey(){if(!stage.classList.contains('intro-running'))return;stage.classList.remove('intro-running');main.inert=false;}
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){enableSurvey();}else{main.inert=true;card.addEventListener('animationend',function onEntry(e){if(e.target===card && e.animationName==='surveyEntrance'){card.removeEventListener('animationend',onEntry);enableSurvey();}});setTimeout(enableSurvey,4500);}
 const $=id=>document.getElementById(id);const stars=$('stars'), labels=['Muy insatisfecho','Insatisfecho','Poco satisfecho','Neutral','Satisfecho','Muy satisfecho'];let rating=null, turning=false;
-// Catálogo provisional: sustituir estos ejemplos por los nombres oficiales de los cursos.
-const DEFAULT_COURSES = [
-  'Introducción a Samsung',
-  'Tipos de transacciones',
-  'Manejo de herramientas'
-];
-const COURSE_STORAGE_KEY='atento-survey-courses-v1';
 // Solo clave pública. La contraseña se valida en Supabase Auth; nunca se incorpora al HTML.
 const SUPABASE_URL='https://cpmaiwupksujvuajtarn.supabase.co';
 const SUPABASE_KEY='sb_publishable_K6-15r0ebV4Z8GmYi_O3WQ_yndV5tD1';
@@ -490,15 +493,24 @@ let pendingResponse=null, savingResponse=false;
 async function sendResponse(response){await sbRequest('/rest/v1/atento_feedback_responses',{method:'POST',body:response,headers:{Prefer:'return=minimal'}});}
 async function getAllResponses(token){
   const result=[];let offset=0;const size=500;
-  while(true){const rows=await sbRequest('/rest/v1/atento_feedback_responses?select=id,name,course,rating,comment,created_at&order=created_at.asc,id.asc&limit='+size+'&offset='+offset,{token});if(!Array.isArray(rows))throw new Error('Respuesta inválida de la base de datos');result.push(...rows);if(rows.length<size)break;offset+=rows.length;}
+  while(true){const rows=await sbRequest('/rest/v1/atento_feedback_responses?select=id,name,course,rating,comment,created_at,service_name,material_kind,material_id&order=created_at.asc,id.asc&limit='+size+'&offset='+offset,{token});if(!Array.isArray(rows))throw new Error('Respuesta inválida de la base de datos');result.push(...rows);if(rows.length<size)break;offset+=rows.length;}
   return result;
 }
 
-function loadCourses(){
-  try{const raw=localStorage.getItem(COURSE_STORAGE_KEY);if(raw!==null){const list=JSON.parse(raw);if(Array.isArray(list)&&list.every(c=>typeof c==='string'&&c.trim()&&c.length<=160))return list;}}catch(e){}
-  return [...DEFAULT_COURSES];
-}
-let COURSE_OPTIONS=loadCourses();
+const SERVICES_TABLE='atento_feedback_services', MATERIALS_TABLE='atento_feedback_materials';
+const materialParam=new URLSearchParams(location.search).get('material');
+const linkMode=materialParam!==null;
+const isUuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v||'');
+let publicServices=[],publicMaterials=[],COURSE_OPTIONS=[],catalogGeneration=0;
+async function catalogRows(table,token){const out=[];let offset=0;const size=500;while(true){const rows=await sbRequest('/rest/v1/'+table+'?select=*&order=name.asc,id.asc&limit='+size+'&offset='+offset,{token});if(!Array.isArray(rows))throw new Error('Catálogo inválido');out.push(...rows);if(rows.length<size)return out;offset+=rows.length;}}
+function materialName(id){return publicMaterials.find(m=>m.id===id)?.name||'';}
+function catalogNotice(message){$('catalogError').hidden=!message;$('catalogError').textContent=message;}
+function chooseService(preferred=''){const id=$('serviceSelect').value;COURSE_OPTIONS=publicMaterials.filter(m=>m.service_id===id).map(m=>m.id);refreshCourses(preferred);}
+async function loadPublicCatalog(){const generation=++catalogGeneration;if(currentStep!=='identification')return;const previousService=$('serviceSelect').value,previousMaterial=courseName.value;publicServices=[];publicMaterials=[];COURSE_OPTIONS=[];refreshCourses('');$('serviceSelect').disabled=true;catalogNotice('');$('serviceSelect').replaceChildren(new Option('Cargando servicios…',''));$('linkedMaterial').hidden=true;$('serviceField').hidden=linkMode;$('materialField').hidden=linkMode;
+ try{const [services,materials]=await Promise.all([catalogRows(SERVICES_TABLE),catalogRows(MATERIALS_TABLE)]);if(generation!==catalogGeneration||currentStep!=='identification')return;publicServices=services.filter(s=>s.active);publicMaterials=materials.filter(m=>m.active&&publicServices.some(s=>s.id===m.service_id));
+ if(linkMode){const m=isUuid(materialParam)&&publicMaterials.find(m=>m.id===materialParam.toLowerCase());if(!m){catalogNotice('Esta liga no está disponible. Solicita al responsable una liga vigente.');return;}const service=publicServices.find(s=>s.id===m.service_id);COURSE_OPTIONS=[m.id];refreshCourses(m.id);$('linkedMaterial').textContent=service.name+' · '+m.name;$('linkedMaterial').hidden=false;return;}
+ const select=$('serviceSelect');select.replaceChildren(new Option('Selecciona tu servicio',''));for(const service of publicServices)select.add(new Option(service.name,service.id));select.disabled=!publicServices.length;if(publicServices.some(x=>x.id===previousService))select.value=previousService;chooseService(previousMaterial);if(!publicServices.length)catalogNotice('Aún no hay servicios disponibles. Solicita al responsable que registre tu material.');
+ }catch(e){if(generation===catalogGeneration&&currentStep==='identification')catalogNotice('No se pudo cargar el catálogo. Recarga la página o revisa tu conexión.');}}
 const userName=$('userName'), courseName=$('courseName'), nextButton=$('continueSurvey');
 const identificationStep=$('identificationStep'), evaluationStep=$('evaluationStep');
 let currentStep='identification', stepMoving=false;
@@ -520,29 +532,31 @@ function openCourseMenu(last=false){
 }
 function selectCourse(course){
   courseName.value=course;
-  $('courseValue').textContent=course;courseTrigger.classList.remove('is-placeholder');
+  $('courseValue').textContent=materialName(course);courseTrigger.classList.remove('is-placeholder');
   courseButtons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.course===course)));
   closeCourseMenu(true);courseName.dispatchEvent(new Event('change',{bubbles:true}));
 }
 function refreshCourses(preferred=courseName.value){
   closeCourseMenu();
   courseName.replaceChildren();
-  const placeholder=new Option('Selecciona el curso que realizaste','',true,true);placeholder.disabled=true;courseName.add(placeholder);
+  const placeholder=new Option('Selecciona el material que realizaste','',true,true);placeholder.disabled=true;courseName.add(placeholder);
   courseOptions.replaceChildren();courseButtons.length=0;
   for(const course of COURSE_OPTIONS){
-    courseName.add(new Option(course,course));
+    courseName.add(new Option(materialName(course),course));
     const b=document.createElement('button');b.type='button';b.className='course-option';b.tabIndex=-1;b.dataset.course=course;b.setAttribute('role','option');b.setAttribute('aria-selected','false');
     b.innerHTML='<span class="course-mini">'+miniBook+'</span><span class="course-label"></span><span class="course-tick">'+miniTick+'</span>';
-    b.querySelector('.course-label').textContent=course;b.addEventListener('click',()=>selectCourse(course));courseOptions.appendChild(b);courseButtons.push(b);
+    b.querySelector('.course-label').textContent=materialName(course);b.addEventListener('click',()=>selectCourse(course));courseOptions.appendChild(b);courseButtons.push(b);
   }
   const selected=COURSE_OPTIONS.includes(preferred)?preferred:'';
   courseName.value=selected;courseTrigger.classList.toggle('is-placeholder',!selected);
-  $('courseValue').textContent=selected|| (COURSE_OPTIONS.length?'Selecciona el curso que realizaste':'No hay cursos disponibles');
+  $('courseValue').textContent=materialName(selected)|| (COURSE_OPTIONS.length?'Selecciona el material que realizaste':'Selecciona un servicio');
   courseButtons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.course===selected)));
   courseTrigger.disabled=!COURSE_OPTIONS.length;
   syncIdentity();
 }
 refreshCourses();
+$('serviceSelect').addEventListener('change',()=>chooseService());
+loadPublicCatalog();
 courseTrigger.addEventListener('click',()=>coursePicker.classList.contains('is-open')?closeCourseMenu(true):openCourseMenu());
 courseTrigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openCourseMenu(e.key==='ArrowUp');}});
 courseOptions.addEventListener('keydown',e=>{
@@ -715,7 +729,7 @@ async function turnCard(showThanks){
 $('survey').addEventListener('submit',async e=>{
   e.preventDefault();if(currentStep==='identification'){advanceToEvaluation();return;}
   if(currentStep!=='evaluation'||rating===null||turning||stepMoving||savingResponse||!userName.value.trim()||!courseName.value)return;
-  const payload={name:userName.value.trim(),course:courseName.value,rating,comment:$('comments').value.trim()};
+  const payload={name:userName.value.trim(),course:materialName(courseName.value),material_id:courseName.value,rating,comment:$('comments').value.trim()};
   // El mismo identificador se conserva si se reintenta exactamente la misma respuesta.
   if(!pendingResponse||JSON.stringify(payload)!==JSON.stringify(pendingResponse.payload))pendingResponse={id:newResponseId(),payload};
   const send=$('send'), status=$('networkStatus'), originalText=send.textContent;
@@ -725,7 +739,7 @@ $('survey').addEventListener('submit',async e=>{
     currentStep='confirmation';pendingResponse=null;
     window.dispatchEvent(new CustomEvent('atento:survey',{detail:payload}));
     turnCard(true);
-  }catch(error){status.textContent='No pudimos confirmar el guardado. Revisa tu conexión y vuelve a intentar.';status.hidden=false;send.disabled=false;}
+  }catch(error){status.textContent=error.code==='23514'?'Este material ya no está disponible. Solicita una liga vigente.':'No pudimos confirmar el guardado. Revisa tu conexión y vuelve a intentar.';status.hidden=false;send.disabled=false;}
   finally{savingResponse=false;send.textContent=originalText;}
 });
 $('again').addEventListener('click',()=>{
@@ -745,15 +759,15 @@ function makeXlsx(rows){
  const enc=new TextEncoder();
  const xml=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const cell=(col,i,v,num=false,header=false)=>`<c r="${col}${i}"${header?' s="1"':''}${num?' t="n"':' t="inlineStr"'}>${num?'<v>'+Number(v)+'</v>':'<is><t xml:space="preserve">'+xml(v)+'</t></is>'}</c>`;
- const cols=['A','B','C','D','E'];const data=[['Nombre completo','Curso realizado','Calificación (1–5)','Comentarios','Fecha de envío (UTC)'],...rows.map(r=>[r.name,r.course,r.rating,r.comment,r.created_at])];
- const sheet=data.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>cell(cols[j],i+1,v,i>0&&j===2,i===0)).join('')}</row>`).join('');
+ const cols=['A','B','C','D','E','F','G'];const data=[['Nombre completo','Servicio','Material','Tipo de material','Calificación (1–5)','Comentarios','Fecha de envío (UTC)'],...rows.map(r=>[r.name,r.service_name||'Sin clasificar (anterior)',r.course,r.material_kind||'',r.rating,r.comment,r.created_at])];
+ const sheet=data.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>cell(cols[j],i+1,v,i>0&&j===4,i===0)).join('')}</row>`).join('');
  const files={
  '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
  '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
  'xl/workbook.xml':'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Respuestas" sheetId="1" r:id="rId1"/></sheets></workbook>',
  'xl/_rels/workbook.xml.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
  'xl/styles.xml':'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF00558C"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
- 'xl/worksheets/sheet1.xml':`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:E${data.length}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="32" customWidth="1"/><col min="3" max="3" width="22" customWidth="1"/><col min="4" max="4" width="75" customWidth="1"/><col min="5" max="5" width="32" customWidth="1"/></cols><sheetData>${sheet}</sheetData><autoFilter ref="A1:E${data.length}"/></worksheet>`};
+ 'xl/worksheets/sheet1.xml':`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:G${data.length}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="3" width="32" customWidth="1"/><col min="4" max="5" width="22" customWidth="1"/><col min="6" max="6" width="75" customWidth="1"/><col min="7" max="7" width="32" customWidth="1"/></cols><sheetData>${sheet}</sheetData><autoFilter ref="A1:G${data.length}"/></worksheet>`};
  const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=i&1?0xedb88320^(i>>>1):i>>>1;return i>>>0;});
  const crc=b=>{let c=0xffffffff;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0;};
  const chunks=[],central=[];let pos=0,cdSize=0;
@@ -766,42 +780,35 @@ function makeXlsx(rows){
 }
 function downloadXlsx(rows){const url=URL.createObjectURL(makeXlsx(rows));const a=document.createElement('a');a.href=url;a.download='Encuestas_Atento_'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 
-// Administración con acceso autenticado; catálogo local.
+// Administración centralizada, sin eliminación de registros.
 (function(){
  const overlay=$('adminOverlay'), login=$('adminLogin'), catalog=$('adminCatalog'), password=$('adminPassword'), input=$('adminCourseInput'), status=$('adminStatus'), list=$('adminList');
- let unlocked=false, editIndex=-1, deleteIndex=-1, previousFocus=null, lockedElements=[], loginGeneration=0;
+ let unlocked=false,previousFocus=null,lockedElements=[],loginGeneration=0,tab='services',editId=null,adminServices=[],adminMaterials=[],busy=false,loaded=false;
  function message(text='',error=false){status.textContent=text;status.dataset.error=String(error);}
- function resetEditor(){editIndex=-1;deleteIndex=-1;input.value='';$('adminInputLabel').textContent='Agregar nuevo curso';$('adminSave').textContent='Agregar';$('adminCancel').hidden=true;}
+ function resetEditor(){editId=null;input.value='';$('adminInputLabel').textContent=tab==='services'?'Agregar nuevo servicio':'Agregar nuevo material';$('adminSave').textContent='Agregar';$('adminCancel').hidden=true;}
  function render(){
-   $('adminCount').textContent=COURSE_OPTIONS.length+' '+(COURSE_OPTIONS.length===1?'curso':'cursos');list.replaceChildren();
-   if(!COURSE_OPTIONS.length){const empty=document.createElement('div');empty.className='admin-empty';empty.textContent='No hay cursos registrados. Agrega uno para comenzar.';list.appendChild(empty);}
-   COURSE_OPTIONS.forEach((name,i)=>{
-      const row=document.createElement('div');row.className='admin-course';
-      const icon=document.createElement('span');icon.className='course-mini';icon.innerHTML=miniBook;
-      const title=document.createElement('span');title.className='admin-course-name';title.textContent=name;
-      const actions=document.createElement('div');actions.className='admin-actions';
-      const edit=document.createElement('button');edit.type='button';edit.className='admin-btn secondary';edit.textContent='Editar';edit.setAttribute('aria-label','Editar '+name);
-      edit.addEventListener('click',()=>{deleteIndex=-1;editIndex=i;input.value=name;$('adminInputLabel').textContent='Editar curso';$('adminSave').textContent='Guardar';$('adminCancel').hidden=false;render();message();input.focus();input.select();});
-      const remove=document.createElement('button');remove.type='button';remove.className='admin-btn danger';remove.textContent=deleteIndex===i?'Confirmar':'Eliminar';remove.setAttribute('aria-label',(deleteIndex===i?'Confirmar eliminación de ':'Eliminar ')+name);
-      remove.addEventListener('click',()=>{if(deleteIndex!==i){deleteIndex=i;render();message('Confirma la eliminación de «'+name+'».');list.children[i]?.querySelector('.danger')?.focus();return;}const next=COURSE_OPTIONS.filter((_,j)=>i!==j);if(save(next)){resetEditor();render();message('Curso eliminado.');}});
-      actions.append(edit,remove);row.append(icon,title,actions);list.appendChild(row);
-   });
+  const materials=tab==='materials';const select=$('adminService');const previous=select.value;select.replaceChildren(new Option('Selecciona servicio',''));for(const service of adminServices)select.add(new Option(service.name+(service.active?'':' (inactivo)'),service.id));if(adminServices.some(x=>x.id===previous))select.value=previous;
+  $('materialFields').style.display=materials?'grid':'none';$('materialFields').hidden=!materials;
+  $('adminListTitle').textContent=materials?'Materiales registrados':'Servicios registrados';const records=materials?adminMaterials:adminServices;const term=$('adminSearch').value.trim().toLocaleLowerCase('es');const filtered=records.filter(x=>(x.name+' '+(materials?(adminServices.find(s=>s.id===x.service_id)?.name||''):'')).toLocaleLowerCase('es').includes(term));$('adminCount').textContent=filtered.length+' de '+records.length;list.replaceChildren();
+  $('adminSave').disabled=busy||!loaded||(materials&&!adminServices.length);if(!filtered.length){const empty=document.createElement('div');empty.className='admin-empty';empty.textContent=loaded?'No hay registros que mostrar.':'Cargando catálogo…';list.append(empty);}
+  for(const record of filtered){const row=document.createElement('div');row.className='admin-course';const icon=document.createElement('span');icon.className='course-mini';icon.innerHTML=miniBook;const title=document.createElement('span');title.className='admin-course-name';title.textContent=record.name;const detail=document.createElement('small');const service=materials?adminServices.find(s=>s.id===record.service_id):null;detail.textContent=(materials?(service?.name||'Servicio no disponible')+' · '+record.kind+' · ':'')+(record.active?'Activo':'Inactivo')+(materials&&service&&!service.active?' · Servicio inactivo':'');title.append(detail);const actions=document.createElement('div');actions.className='admin-actions';
+  const button=(label,cls,handler)=>{const b=document.createElement('button');b.type='button';b.className='admin-btn '+cls;b.textContent=label;b.disabled=busy;b.addEventListener('click',handler);actions.append(b);return b;};
+  button('Editar','secondary',()=>{editId=record.id;input.value=record.name;if(materials){select.value=record.service_id;$('adminKind').value=record.kind;}$('adminInputLabel').textContent=materials?'Editar material':'Editar servicio';$('adminSave').textContent='Guardar';$('adminCancel').hidden=false;input.focus();input.select();});
+  if(materials){const copy=button('Copiar liga','secondary',async()=>{const url=new URL('https://dashboard-ml.github.io/atento-feedback/');url.searchParams.set('material',record.id);try{await navigator.clipboard.writeText(url.href);message('Liga copiada.');}catch(e){window.prompt('Copia la liga de evaluación:',url.href);}});copy.disabled=busy||!record.active||!service?.active;}
+  button(record.active?'Desactivar':'Reactivar',record.active?'danger':'secondary',()=>{if(record.active&&!window.confirm('¿Desactivar «'+record.name+'»? Las respuestas existentes se conservan.'))return;mutate(record.id,{active:!record.active});});row.append(icon,title,actions);list.append(row);}
  }
- function save(next,preferred=courseName.value){
-   if(!unlocked)return false;
-   try{localStorage.setItem(COURSE_STORAGE_KEY,JSON.stringify(next));}catch(e){message('No se pudieron guardar los cambios. El almacenamiento local no está disponible.',true);return false;}
-   COURSE_OPTIONS=next;
-   if(currentStep==='identification')refreshCourses(preferred);
-   return true;
- }
+ function switchTab(next){tab=next;$('adminEditor').hidden=next==='results';$('adminResults').hidden=next!=='results';for(const [t,id] of [['services','tabServices'],['materials','tabMaterials'],['results','tabResults']])$(id).setAttribute('aria-selected',String(next===t));$('adminSearch').value='';resetEditor();render();}
+ async function reloadAdmin(generation=loginGeneration){const token=adminSession?.access_token;const [services,materials]=await Promise.all([catalogRows(SERVICES_TABLE,token),catalogRows(MATERIALS_TABLE,token)]);if(generation!==loginGeneration||!unlocked)return false;adminServices=services;adminMaterials=materials;loaded=true;render();return true;}
+ async function mutate(id,body){if(!unlocked||!loaded||busy)return;const generation=loginGeneration;const table=tab==='services'?SERVICES_TABLE:MATERIALS_TABLE;busy=true;render();message('Guardando en Supabase…');try{const token=adminSession.access_token;const changed=await sbRequest('/rest/v1/'+table+(id?'?id=eq.'+encodeURIComponent(id):''),{method:id?'PATCH':'POST',body,token,headers:{Prefer:'return=representation'}});if(!Array.isArray(changed)||changed.length!==1)throw new Error('No se confirmó la modificación; verifica tus permisos.');if(generation!==loginGeneration||!unlocked)return;resetEditor();await reloadAdmin(generation);if(generation===loginGeneration)message('Catálogo actualizado.');}catch(e){if(generation===loginGeneration)message(e.code==='23505'?'Ya existe un registro con ese nombre.':e.status===401?'Sesión vencida. Vuelve a iniciar sesión.':'No se pudo completar la operación: '+e.message,true);}finally{if(generation===loginGeneration){busy=false;render();}}}
  function open(){
    if(!overlay.hidden||turning||stepMoving||savingResponse||stage.classList.contains('intro-running'))return;
    previousFocus=document.activeElement;closeCourseMenu();
    lockedElements=[main,stage.querySelector('header'),stage.querySelector('footer')].filter(Boolean).map(el=>[el,el.inert]);lockedElements.forEach(([el])=>{el.inert=true;});
-   unlocked=false;password.value='';login.hidden=false;catalog.hidden=true;$('adminTitle').textContent='Acceso administrativo';message();overlay.hidden=false;$('adminEmail').focus({preventScroll:true});
+   unlocked=false;loaded=false;busy=false;adminServices=[];adminMaterials=[];password.value='';login.hidden=false;catalog.hidden=true;$('adminTitle').textContent='Acceso administrativo';message();overlay.hidden=false;$('adminEmail').focus({preventScroll:true});
  }
  function close(){
    if(overlay.hidden)return;loginGeneration++;const token=adminSession?.access_token;adminSession=null;if(token)sbRequest('/auth/v1/logout?scope=local',{method:'POST',token}).catch(()=>{});overlay.hidden=true;unlocked=false;password.value='';$('adminUnlock').disabled=false;resetEditor();catalog.hidden=true;login.hidden=false;message();lockedElements.forEach(([el,was])=>{el.inert=was;});lockedElements=[];
+    if(currentStep==='identification')loadPublicCatalog();
    if(previousFocus?.isConnected&&!previousFocus.closest('[inert]')&&!previousFocus.disabled)previousFocus.focus({preventScroll:true});else if(currentStep==='identification')userName.focus({preventScroll:true});
  }
  async function unlock(){
@@ -812,7 +819,7 @@ function downloadXlsx(rows){const url=URL.createObjectURL(makeXlsx(rows));const 
     const authorized=await sbRequest('/rest/v1/atento_feedback_admins?select=user_id&limit=1',{token:session.access_token});
     if(!Array.isArray(authorized)||!authorized.length)throw new Error('Cuenta no autorizada para esta encuesta.');
     if(generation!==loginGeneration||overlay.hidden){sbRequest('/auth/v1/logout?scope=local',{method:'POST',token:session.access_token}).catch(()=>{});return;}
-    adminSession=session;unlocked=true;password.value='';login.hidden=true;catalog.hidden=false;$('adminTitle').textContent='Administración de cursos';resetEditor();render();message('Conexión administrativa activa.');input.focus();
+    adminSession=session;unlocked=true;password.value='';login.hidden=true;catalog.hidden=false;$('adminTitle').textContent='Administración de materiales';switchTab('services');message('Cargando catálogo…');try{await reloadAdmin(generation);if(generation===loginGeneration)message('Conexión administrativa activa.');}catch(e){if(generation===loginGeneration)message('No se pudo cargar el catálogo: '+e.message,true);}if(generation===loginGeneration)input.focus();
   }catch(error){if(session?.access_token)sbRequest('/auth/v1/logout?scope=local',{method:'POST',token:session.access_token}).catch(()=>{});if(generation===loginGeneration){message(error.status===400||error.status===401?'Correo o contraseña incorrectos.':(error.message||'No se pudo iniciar sesión.'),true);password.value='';password.focus();}}
   finally{if(generation===loginGeneration)button.disabled=false;}
  }
@@ -823,15 +830,8 @@ function downloadXlsx(rows){const url=URL.createObjectURL(makeXlsx(rows));const 
   catch(error){if(generation===loginGeneration)message(error.status===401?'Sesión vencida. Cierra el panel e inicia sesión nuevamente.':'No se pudieron descargar los resultados: '+error.message,true);}
   finally{button.disabled=false;}
  });
- function commit(){
-   if(!unlocked)return;
-   const name=input.value.trim().replace(/\s+/g,' ');
-   if(!name){message('Escribe el nombre del curso.',true);input.focus();return;}
-   if(COURSE_OPTIONS.some((c,i)=>i!==editIndex&&c.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'))){message('Ya existe un curso con ese nombre.',true);input.focus();return;}
-   const editing=editIndex>=0;const next=[...COURSE_OPTIONS];let preferred=courseName.value;
-   if(editing){if(preferred===next[editIndex])preferred=name;next[editIndex]=name;}else next.push(name);
-   if(save(next,preferred)){resetEditor();render();message(editing?'Curso actualizado.':'Curso agregado.');input.focus();}
- }
+  function commit(){if(!unlocked||!loaded||busy||tab==='results')return;const name=input.value.trim().replace(/\s+/g,' ');if(!name){message('Escribe el nombre.',true);input.focus();return;}const body={name};if(tab==='materials'){body.service_id=$('adminService').value;body.kind=$('adminKind').value;if(!body.service_id){message('Selecciona un servicio.',true);return;}}mutate(editId,body);}
+  $('tabServices').addEventListener('click',()=>{if(!busy)switchTab('services');});$('tabMaterials').addEventListener('click',()=>{if(!busy)switchTab('materials');});$('tabResults').addEventListener('click',()=>{if(!busy)switchTab('results');});$('adminSearch').addEventListener('input',render);
  $('adminUnlock').addEventListener('click',unlock);password.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlock();}});
  $('adminSave').addEventListener('click',commit);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commit();}});
  $('adminCancel').addEventListener('click',()=>{resetEditor();render();message();input.focus();});
@@ -851,7 +851,7 @@ function downloadXlsx(rows){const url=URL.createObjectURL(makeXlsx(rows));const 
    if(original||alternative){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){if(overlay.hidden)open();else close();}return;}
    if(overlay.hidden)return;
    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();}
-   if(e.key==='Tab'){const focusable=[...overlay.querySelectorAll('button,input')].filter(el=>!el.disabled&&el.getClientRects().length>0);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+   if(e.key==='Tab'){const focusable=[...overlay.querySelectorAll('button,input,select')].filter(el=>!el.disabled&&el.getClientRects().length>0);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
  },true);
 })();
 
